@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Admin Dashboard</div>
+    <div class="nav-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/workshopss">Workshops</a>
+        <a href="/admin/enrollments">Enrollments</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="page-title">
+    <h2>All Registered Users</h2>
+</div>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width:90%; margin:20px auto; text-align:center;">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Gender</th>
+        <th>Role</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+        <td>{{ user[3] }}</td>
+        <td>{{ user[4] }}</td>
+        <td>{{ user[6] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

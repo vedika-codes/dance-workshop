@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>Registration Successful 🎉</h2>
+
+<p><b>Name:</b> {{ name }}</p>
+<p><b>Email:</b> {{ email }}</p>
+<p><b>Workshop:</b> {{ workshop }}</p>
+
+<a href="/workshops">Back to Workshops</a>
+
+</body>
+</html>

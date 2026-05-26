@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        img {
+            margin: 15px 0;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .note {
+            font-size: 13px;
+            color: gray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-box">
+    <h2>Online Payment</h2>
+
+    <p>Scan the QR code or pay using UPI ID below:</p>
+
+    <p><b>UPI ID:</b> danceworkshop@upi</p>
+
+    <img src="{{ url_for('static', filename='images/upi_qr.png') }}" width="250">
+
+    <form method="POST" action="/confirm_payment/{{ workshop_id }}">
+        <input type="text" name="txn_id" placeholder="Enter Transaction ID" required>
+        <br>
+        <button type="submit">Confirm Payment</button>
+    </form>
+
+    <div class="note">
+        After payment, enter your UPI transaction ID above.
+    </div>
+</div>
+
+</body>
+</html>

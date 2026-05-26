@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Manage Enrollments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: Arial; background:#fff5f7; }
+
+        .navbar {
+            background:#ff4d6d;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:white;
+        }
+
+        .navbar a {
+            color:white;
+            text-decoration:none;
+            margin-left:15px;
+            font-weight:bold;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background:white;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        tr:nth-child(even) { background:#ffe6eb; }
+
+        .admin-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .update { background-color: #4caf50; color: white; }
+        .delete { background-color: #f44336; color: white; }
+
+        .flash-message {
+            width:90%;
+            margin:15px auto;
+            padding:10px;
+            border-radius:5px;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        .flash-success { background-color:#4caf50; color:white; }
+        .flash-error { background-color:#f44336; color:white; }
+
+        select { padding:5px; border-radius:4px; }
+    </style>
+
+    <script>
+        function confirmDelete(enrollId) {
+            if(confirm("Delete this enrollment?")) {
+                window.location.href = "/admin/enrollment/delete/" + enrollId;
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="navbar">
+    <div><b>Admin - Manage Enrollments</b></div>
+    <div>
+        <a href="/admin/workshops">Workshops</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash-message {{ 'flash-success' if category=='success' else 'flash-error' }}">
+          {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>User Email</th>
+        <th>Workshop</th>
+        <th>Payment Status</th>
+        <th>Transaction ID</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for enroll in enrollments %}
+    <tr>
+        <td>{{ enroll[0] }}</td>
+        <td>{{ enroll[1] }}</td>
+        <td>{{ enroll[2] }}</td>
+        <td>{{ enroll[3] }}</td>
+        <td>{{ enroll[4] if enroll[4] else '-' }}</td>
+        <td>
+            <form action="/admin/enrollment/update/{{ enroll[0] }}" method="POST" style="display:inline;">
+                <select name="status" required>
+                    <option value="Paid" {% if enroll[3]=='Paid' %}selected{% endif %}>Paid</option>
+                    <option value="Pay On Spot" {% if enroll[3]=='Pay On Spot' %}selected{% endif %}>Pay On Spot</option>
+                </select>
+                <button type="submit" class="admin-btn update">Update</button>
+            </form>
+
+            <button onclick="confirmDelete({{ enroll[0] }})" class="admin-btn delete">Delete</button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

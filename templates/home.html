@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dance Workshop Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="logo">Dance Workshop</div>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            {% if not user %}
+                <a href="/login">Login</a>
+                <a href="/register">Create an Account</a>
+            {% else %}
+                <a href="/workshops">Workshops</a>
+                <a href="/logout">Logout</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Banner Section -->
+    <div class="banner"
+         style="background:
+         linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+         url('{{ url_for('static', filename='images/dance_banner.jpg') }}')
+         no-repeat center center/cover;">
+
+        <h1>Dance Workshop Management Portal</h1>
+        <p>Discover • Learn • Dance</p>
+
+        {% if user %}
+        <div class="banner-buttons">
+            <a href="/workshops">View Workshops</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- About Section -->
+    <div class="about">
+        <h2>About Our Platform</h2>
+        <p>
+            This portal helps users explore and register for dance workshops
+            conducted by professional instructors across different cities.
+        </p>
+    </div>
+
+</body>
+</html>

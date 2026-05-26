@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Manage Workshops</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: Arial; background:#fff5f7; }
+
+        .navbar {
+            background:#ff4d6d;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:white;
+        }
+
+        .navbar a {
+            color:white;
+            text-decoration:none;
+            margin-left:15px;
+            font-weight:bold;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background:white;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        tr:nth-child(even) { background:#ffe6eb; }
+
+        .delete-btn {
+            background:#f44336;
+            color:white;
+            padding:6px 12px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .add-btn {
+            background:#4caf50;
+            color:white;
+            padding:8px 15px;
+            border-radius:5px;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div><b>Admin - Workshops</b></div>
+    <div>
+        <a href="/admin/add_workshop" class="add-btn">Add Workshop</a>
+        <a href="/admin/enrollments">Enrollments</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Price</th>
+        <th>Instructor</th>
+        <th>Action</th>
+    </tr>
+
+    {% for w in workshops %}
+    <tr>
+        <td>{{ w.id }}</td>
+        <td>{{ w.name }}</td>
+        <td>{{ w.city }}</td>
+        <td>{{ w.price }}</td>
+        <td>{{ w.instructor }}</td>
+        <td>
+            <a href="/admin/delete_workshop/{{ w.id }}" onclick="return confirm('Delete this workshop?')">
+                <button class="delete-btn">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
